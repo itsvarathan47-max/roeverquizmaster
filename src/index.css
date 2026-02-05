@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  THANTHAI HANS ROEVER COLLEGE - Live Quiz Platform
+  Bold & Vibrant Kahoot-inspired Design System
+  All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Background & Foreground */
+    --background: 250 100% 98%;
+    --foreground: 250 50% 10%;
+
+    /* Card */
+    --card: 0 0% 100%;
+    --card-foreground: 250 50% 10%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 250 50% 10%;
+
+    /* Primary - Vibrant Purple */
+    --primary: 270 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Electric Blue */
+    --secondary: 220 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted */
+    --muted: 250 30% 95%;
+    --muted-foreground: 250 20% 40%;
+
+    /* Accent - Vibrant Pink */
+    --accent: 330 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - Bold Red */
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Bright Green */
+    --success: 145 100% 40%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Energetic Orange */
+    --warning: 35 100% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Quiz Answer Colors */
+    --quiz-red: 0 100% 50%;
+    --quiz-blue: 220 100% 50%;
+    --quiz-yellow: 45 100% 50%;
+    --quiz-green: 145 100% 40%;
+
+    /* Border & Input */
+    --border: 250 30% 90%;
+    --input: 250 30% 90%;
+    --ring: 270 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 250 100% 98%;
+    --sidebar-foreground: 250 50% 10%;
+    --sidebar-primary: 270 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 30% 95%;
+    --sidebar-accent-foreground: 250 50% 10%;
+    --sidebar-border: 250 30% 90%;
+    --sidebar-ring: 270 100% 50%;
+  }
+
+  .dark {
+    /* Background & Foreground */
+    --background: 250 50% 8%;
+    --foreground: 250 30% 95%;
+
+    /* Card */
+    --card: 250 50% 12%;
+    --card-foreground: 250 30% 95%;
+
+    /* Popover */
+    --popover: 250 50% 12%;
+    --popover-foreground: 250 30% 95%;
+
+    /* Primary - Vibrant Purple */
+    --primary: 270 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Electric Blue */
+    --secondary: 220 100% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted */
+    --muted: 250 30% 20%;
+    --muted-foreground: 250 20% 60%;
+
+    /* Accent - Vibrant Pink */
+    --accent: 330 100% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - Bold Red */
+    --destructive: 0 100% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Bright Green */
+    --success: 145 100% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Energetic Orange */
+    --warning: 35 100% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Quiz Answer Colors */
+    --quiz-red: 0 100% 55%;
+    --quiz-blue: 220 100% 60%;
+    --quiz-yellow: 45 100% 55%;
+    --quiz-green: 145 100% 45%;
+
+    /* Border & Input */
+    --border: 250 30% 25%;
+    --input: 250 30% 25%;
+    --ring: 270 100% 60%;
+
+    /* Sidebar */
+    --sidebar-background: 250 50% 10%;
+    --sidebar-foreground: 250 30% 95%;
+    --sidebar-primary: 270 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 30% 20%;
+    --sidebar-accent-foreground: 250 30% 95%;
+    --sidebar-border: 250 30% 25%;
+    --sidebar-ring: 270 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  }
+  
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--primary)) 100%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .quiz-button-a {
+    background: hsl(var(--quiz-red));
+  }
+
+  .quiz-button-b {
+    background: hsl(var(--quiz-blue));
+  }
+
+  .quiz-button-c {
+    background: hsl(var(--quiz-yellow));
+  }
+
+  .quiz-button-d {
+    background: hsl(var(--quiz-green));
+  }
+
+  .animate-pulse-fast {
+    animation: pulse 0.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.5s ease-out;
+  }
+
+  @keyframes bounceIn {
+    0% {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.05);
+    }
+    70% {
+      transform: scale(0.9);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* IOS Safe Area Utilities */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .min-h-screen-safe {
+    min-height: 100dvh; /* Use dynamic viewport height for mobile browsers */
+  }
+}
+
+/* Global Mobile Optimizations */
+@layer base {
+  html, body {
+    overscroll-behavior-y: none; /* Prevent rubber-band effect */
+    -webkit-tap-highlight-color: transparent; /* Remove tap highlight on iOS */
+  }
+  
+  /* Prevent zoom on input focus for iOS */
+  input, select, textarea {
+    font-size: 16px !important; 
+  }
+}
